@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rai Star Sensi Centre - Free Fire Sensitivity</title>
+<meta name="description" content="Rai Star Sensi Centre: Free Fire sensitivity and fire button size for Vivo, Redmi, Realme, Samsung, Tecno and more phones.">
+<meta name="keywords" content="free fire sensitivity, ff sensi, headshot sensitivity, sniper sensi, rusher sensi, fire button size">
+<style>
+:root{--r:#ff2a3d;--g:#e8b84a;--c:#190b10;--l:#4a1822;--m:#c5a3a9;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;color:#fff4f4;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#4a0712,transparent 45%),repeating-linear-gradient(135deg,transparent 0 24px,#ff2a3d0d 24px 26px),#09050a}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:18px;padding:12px;background:#09050aee;border-bottom:1px solid var(--g)}
+a{color:var(--g);text-decoration:none}
+main{max-width:760px;margin:auto;padding:0 16px}section{padding:28px 0}
+h1,h2{font-style:italic;text-transform:uppercase;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.2rem,9vw,4rem);text-shadow:3px 3px 0 #8d0014}
+p,small{color:var(--m)}#home{text-align:center}
+input,select,button,.btn{font:inherit;color:inherit;background:var(--c);border:1px solid var(--l);padding:11px;border-radius:4px}
+input,select{width:100%}
+button,.btn{cursor:pointer;font-weight:700;transition:.2s}
+button:hover,.btn:hover{border-color:var(--g);transform:translateY(-1px)}
+:focus-visible{outline:2px solid var(--g)}
+.on,.btn{background:linear-gradient(120deg,#d1001f,#8d0014);border-color:var(--r);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.card{background:var(--c);border:1px solid var(--l);border-left:4px solid var(--r);padding:12px;animation:in .35s}
+.card b{display:block;font-size:2rem;font-style:italic;color:var(--r)}
+.card small{display:block;margin-bottom:6px}
+.card input{padding:0;accent-color:#ff2a3d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+#list button{display:block;width:100%;text-align:left}
+#load{display:none;width:36px;height:36px;margin:20px auto;border:4px solid var(--l);border-top-color:var(--g);border-radius:50%;animation:s .6s linear infinite}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g);color:#160b02;padding:10px 18px;border-radius:30px;font-weight:700;display:none;z-index:3}
+footer{text-align:center;padding:24px 16px;border-top:1px solid var(--g)}
+@keyframes s{to{transform:rotate(360deg)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#gen">Generator</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="home">
+<svg viewBox="0 0 100 100" width="110" height="110" role="img" aria-label="Rai Star bunny logo"><path d="M50 2 93 26v48L50 98 7 74V26Z" fill="#c4001d" stroke="#e8b84a" stroke-width="3"/><path d="M38 48 27 14q14 2 19 32M62 48l11-34q-14 2-19 32M50 40q24 0 24 20T50 82 26 60t24-20" fill="#fff"/><path d="m34 54 13 5-11 4ZM66 54l-13 5 11 4ZM45 68h10l-5 6Z" fill="#1c0a0c"/></svg>
+<h1>Rai Star Sensi Centre</h1>
+<p>Free Fire sensitivity and fire button size for your phone.</p>
+<a class="btn" href="#gen">Get my settings</a>
+</section>
+<section id="gen">
+<h2>Sensitivity generator</h2>
+<p id="det" role="status">Checking your device…</p>
+<input id="q" placeholder="Search phone, e.g. Vivo Y28" aria-label="Search phone model">
+<div id="list"></div>
+<p>Recent phones:</p><div id="recent" class="chips"></div>
+<div class="grid">
+<select id="ram" aria-label="RAM"><option value="3">2–3 GB RAM</option><option value="4">4 GB RAM</option><option value="6" selected>6 GB RAM</option><option value="8">8 GB+ RAM</option></select>
+<select id="hz" aria-label="Refresh rate"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120" selected>120 Hz+</option></select>
+</div>
+<div class="grid" id="modes"><button>Red Number Headshot</button><button>Sniper</button><button>Rusher</button></div>
+<div class="grid"><button id="make" class="on">Generate</button><button id="rand">Random</button><button id="cust">Custom</button><button id="reset">Reset</button></div>
+<h2 id="name">Your settings</h2>
+<div id="load" aria-label="Loading"></div>
+<div id="out" class="grid"></div>
+<div class="grid"><button id="copy">Copy all</button><button id="share">Share</button><button id="save">Save favourite</button></div>
+<p>Saved favourites:</p><div id="fav" class="chips"></div>
+</section>
+<section id="about"><h2>About</h2><p>Values are suggested starting points based on RAM, refresh rate and play style. They are not official and do not guarantee headshots. Test in the training ground and adjust by 5–10.</p><p>This is not the official site of any YouTuber or pro player, and these are not their settings.</p></section>
+<section id="contact"><h2>Contact</h2><p>Missing model or wrong detail? <a href="https://github.com/DevoloperNoni/raistarsensi/issues">Report it on GitHub</a>.</p></section>
+</main>
+<footer><small>© Rai Star Sensi Centre. Fan-made site, not affiliated with Garena.</small></footer>
+<div id="toast" role="status"></div>
+<script>
+const P={
+"Samsung Galaxy":"A05:4:60,A14:4:90,A15:6:90,A23:6:90,A34:8:120,A54:8:120,M14:4:90,M34:6:120,F15:6:90,S21:8:120,S23:8:120,S24:8:120",
+"Redmi":"9A:3:60,10:4:90,12:6:90,13C:4:90,Note 10:4:60,Note 11:6:90,Note 12:6:120,Note 13:8:120,Note 13 Pro:8:120",
+"Poco":"C65:6:90,M6 Pro:6:90,X5 Pro:8:120,X6:8:120,F5:8:120",
+"Realme":"C53:6:90,C55:6:90,Narzo 60:8:90,Narzo 70:6:120,12 Pro:8:120",
+"Vivo":"Y02:3:60,Y02t:4:60,Y03:4:90,Y12:3:60,Y15s:3:60,Y16:4:60,Y17s:4:60,Y18:4:90,Y19s:4:90,Y20:4:60,Y21:4:60,Y22:4:60,Y27:6:60,Y28:6:90,Y29:6:120,Y33s:8:60,Y35:8:90,Y36:8:90,Y56:8:60,Y58:8:120,Y100:8:120,Y200:8:120,T1:6:90,T2x:6:120,T2:6:90,T3x:6:120,T3:8:120,V23:8:90,V25:8:90,V27:8:120,V29:8:120,V30:8:120,V40:8:120",
+"Oppo":"A17:4:60,A58:6:90,A78:8:90,F25 Pro:8:120",
+"Infinix":"Smart 8:4:90,Hot 30:8:90,Hot 40i:8:90,Note 30:8:120",
+"Tecno":"Pop 7:3:60,Pop 8:4:90,Pop 9:4:90,Spark 8:3:60,Spark 9:4:90,Spark Go 2023:3:60,Spark Go 2024:4:90,Spark 10:8:90,Spark 10 Pro:8:90,Spark 20:8:90,Spark 20C:8:90,Spark 20 Pro:8:120,Spark 30C:4:120,Camon 19:6:60,Camon 20:8:60,Camon 30:8:120,Pova 4:8:90,Pova 5:8:120,Pova 5 Pro:8:120,Pova 6 Pro:8:120",
+"Motorola":"G34:8:120,G54:8:120,G84:8:120",
+"OnePlus":"Nord CE 3:8:120,Nord 3:8:120,11R:8:120",
+"iQOO":"Z7:6:90,Z9:8:120,Neo 7:8:120",
+"iPhone":"11:4:60,12:4:60,13:4:60,14:6:60,15:6:60,13 Pro:6:120,15 Pro:8:120"};
+P["Xiaomi"]="11i:6:120,11T Pro:8:120,12 Pro:8:120,14:8:120";
+const all=Object.entries(P).flatMap(([b,s])=>s.split(',').map(x=>{const[m,r,h]=x.split(':');return{n:b+' '+m,r,h}}));
+const $=id=>document.getElementById(id),URL0=location.href.split('#')[0];
+const info=[['General','Camera speed without scope'],['Red Dot','Aim speed with red dot'],['2x Scope','Aim speed on 2x'],['4x Scope','Aim speed on 4x'],['Sniper Scope','Aim speed with sniper scope'],['Free Look','Speed of looking around'],['Fire button size','Size of the fire button in HUD']];
+const base=[[185,175,162,150,80,130,44],[160,150,145,140,120,130,48],[184,176,160,145,70,160,54]];
+let mode=0,vals=[],custom=false,touched=false;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let tm;function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(tm);tm=setTimeout(()=>$('toast').style.display='none',1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied!')}catch(e){toast('Copy not allowed by this browser')}}
+const text=()=>'Rai Star Sensi Centre\n'+$('name').textContent+' ('+['Red Number Headshot','Sniper','Rusher'][mode]+')\n'+info.map((x,i)=>x[0]+': '+vals[i]+(i==6?'%':'')).join('\n');
+function el(tag,t,fn){const e=document.createElement(tag);e.textContent=t;if(fn)e.onclick=fn;return e}
+function calc(){const r=+$('ram').value,h=+$('hz').value,add={3:10,4:7,6:3,8:0}[r]+{60:5,90:3,120:0}[h];return base[mode].map((v,i)=>i==6?v+(r<=4?2:0):Math.min(200,v+add))}
+function draw(){
+ [...$('modes').children].forEach((b,i)=>b.className=i==mode?'on':'');
+ $('out').textContent='';
+ info.forEach(([k,d],i)=>{const c=el('div','');c.className='card';const n=el('b',vals[i]+(i==6?'%':''));c.append(el('strong',k),n,el('small',d));
+  if(custom){const s=el('input','');s.type='range';s.max=i==6?100:200;s.value=vals[i];s.setAttribute('aria-label',k);s.oninput=()=>{vals[i]=+s.value;n.textContent=s.value+(i==6?'%':'')};c.append(s)}
+  c.append(el('button','Copy',()=>copy(k+': '+vals[i]+(i==6?'%':''))));$('out').append(c)})}
+function gen(){custom=false;$('load').style.display='block';$('out').textContent='';vals=calc();setTimeout(()=>{$('load').style.display='none';draw()},350)}
+function chips(){
+ $('recent').textContent='';read('recent').forEach(n=>{const p=all.find(x=>x.n===n);if(p)$('recent').append(el('button',n,()=>pick(p)))});
+ $('fav').textContent='';read('fav').forEach((f,i)=>$('fav').append(el('button',f.label,()=>{mode=f.mode;vals=[...f.vals];custom=false;$('ram').value=f.ram;$('hz').value=f.hz;$('name').textContent=f.name;draw()}),el('button','✕',()=>{const a=read('fav');a.splice(i,1);write('fav',a);chips()})))}
+function pick(p){touched=true;$('ram').value=p.r;$('hz').value=p.h;$('q').value=p.n;$('name').textContent=p.n;$('list').textContent='';write('recent',[p.n,...read('recent').filter(n=>n!==p.n)].slice(0,5));chips();toast('Typical specs filled. Check your RAM variant.');gen()}
+$('q').oninput=()=>{touched=true;const norm=s=>s.toLowerCase().replace(/\s/g,''),t=norm($('q').value);$('list').textContent='';if(!t)return;
+ const f=all.filter(p=>norm(p.n).includes(t)).slice(0,8);if(!f.length)$('list').textContent='Not listed. Choose RAM and refresh rate below.';f.forEach(p=>$('list').append(el('button',p.n,()=>pick(p))))};
+$('ram').onchange=$('hz').onchange=()=>{touched=true;$('name').textContent='Your settings';gen()};
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;gen()});
+$('make').onclick=gen;
+$('rand').onclick=()=>{custom=false;vals=calc().map((v,i)=>Math.max(0,Math.min(i==6?100:200,v+Math.round(Math.random()*16-8))));draw();toast('Random variation created')};
+$('cust').onclick=()=>{custom=true;draw();toast('Move the sliders')};
+$('reset').onclick=()=>{mode=0;touched=true;$('q').value='';$('list').textContent='';$('ram').value=6;$('hz').value=120;$('name').textContent='Your settings';gen()};
+$('copy').onclick=()=>copy(text());
+$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({text:text(),url:URL0})}catch(e){}}else copy(text()+'\n'+URL0)};
+$('save').onclick=()=>{const a=[{label:$('name').textContent+' · '+['Headshot','Sniper','Rusher'][mode],name:$('name').textContent,mode,vals,ram:$('ram').value,hz:$('hz').value},...read('fav')].slice(0,8);toast(write('fav',a)?'Saved':'Could not save');chips()};
+vals=calc();draw();chips();
+(async()=>{let model='';try{model=(await navigator.userAgentData.getHighEntropyValues(['model'])).model}catch(e){}
+ $('det').textContent=(model?'Device code reported: '+model+'. ':'Your browser does not share the model. ')+'Search your phone or choose RAM and refresh rate.'})();
+</script>
+</body>
+</html>
